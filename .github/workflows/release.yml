@@ -169,6 +169,7 @@ jobs:
             --generate-notes \
             --verify-tag
 
+      # Releases created using GITHUB_TOKEN do not trigger release workflows.
       - name: Dispatch npm publish
         shell: bash
         env:
