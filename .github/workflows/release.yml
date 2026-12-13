@@ -13,7 +13,7 @@ on:
         type: string
 
 permissions:
-  actions: read
+  actions: write
   contents: write
 
 concurrency:
@@ -168,3 +168,11 @@ jobs:
             --title "$TITLE" \
             --generate-notes \
             --verify-tag
+
+      # Releases created using GITHUB_TOKEN do not trigger release workflows.
+      - name: Dispatch npm publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh workflow run publish.yml --ref master --field "tag_name=$TAG"
